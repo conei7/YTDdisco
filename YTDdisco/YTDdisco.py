@@ -1533,6 +1533,11 @@ async def on_ready():
         Path(os.environ['SBC_READY_FILE']).write_text(json.dumps({'id': bot.user.id}))
 
 @bot.event
+async def on_resumed():
+    if os.environ.get('SBC_READY_FILE'):
+        Path(os.environ['SBC_READY_FILE']).write_text(json.dumps({'id': bot.user.id}))
+
+@bot.event
 async def on_disconnect():
     if os.environ.get('SBC_READY_FILE'):
         Path(os.environ['SBC_READY_FILE']).unlink(missing_ok=True)
